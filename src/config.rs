@@ -18,6 +18,15 @@ pub struct Config {
 
     #[arg(long, env = "KV_LICENSE_KEY")]
     pub license_key: Option<String>,
+
+    #[arg(long, env = "KV_WATCH_ENABLED", default_value_t = true, action = clap::ArgAction::Set)]
+    pub watch_enabled: bool,
+
+    #[arg(long, env = "KV_WATCH_MAX_DIRS", default_value_t = 10_000)]
+    pub watch_max_dirs: usize,
+
+    #[arg(long, env = "KV_WATCH_MAX_DEPTH", default_value_t = 4)]
+    pub watch_max_depth: usize,
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]

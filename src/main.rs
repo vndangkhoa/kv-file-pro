@@ -61,16 +61,29 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Set up real-time event broadcasting channel
     let (tx, _) = broadcast::channel(100);
 
-    // Start background inotify filesystem watcher
-    let _watcher = match FileWatcher::start(&root_manager, tx.clone()) {
-        Ok(w) => {
-            info!("Inotify filesystem watcher started successfully");
-            Some(w)
+    // Start background inotify filesystem watcher without blocking HTTP startup
+    let _watcher = if config.watch_enabled {
+        match FileWatcher::start_with_limits(
+            &root_manager,
+            tx.clone(),
+            config.watch_max_dirs,
+            config.watch_max_depth,
+        ) {
+            Ok(w) => {
+                info!(
+                    "Inotify filesystem watcher initializing in background (max_dirs={}, max_depth={})",
+                    config.watch_max_dirs, config.watch_max_depth
+                );
+                Some(w)
+            }
+            Err(e) => {
+                warn!("Could not start inotify watcher: {}. Falling back without watcher.", e);
+                None
+            }
         }
-        Err(e) => {
-            warn!("Could not start inotify watcher: {}. Falling back without watcher.", e);
-            None
-        }
+    } else {
+        info!("Inotify filesystem watcher disabled (KV_WATCH_ENABLED=false)");
+        None
     };
 
     let state = AppState::new(database, root_manager, tx);

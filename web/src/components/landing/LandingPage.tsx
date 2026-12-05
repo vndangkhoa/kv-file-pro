@@ -812,7 +812,7 @@ export const LandingPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="font-bold text-slate-800 dark:text-slate-200">KV FILE PRO</span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-600 text-white uppercase tracking-wider">
-                v2.1.0
+                v2.1.1
               </span>
             </div>
           </div>

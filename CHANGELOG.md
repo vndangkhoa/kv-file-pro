@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
 ---
  
+## [2.1.1] - 2026-12-05
+
+### Fixed
+- **Async Bounded Inotify Watcher (`src/watcher/mod.rs`, `src/main.rs`)**:
+  - Moved filesystem watch registration into a background thread (`kv-watcher-init`) using breadth-first traversal (`RecursiveMode::NonRecursive`) so HTTP port `8866` binds immediately without blocking startup or healthchecks.
+  - Excluded noisy/system/snapshot/cache directories (`.*`, `@*`, `*.git`, `#snapshot`, `#recycle`, `node_modules`, `__pycache__`, `venv`, `target`, `__MACOSX`, `immich-library-upload`, `thumbs`, `encoded-video`, `beszel_data`), preventing inotify watch exhaustion and cgroup OOM kills on large NAS volumes.
+
+### Added
+- **Configurable Watcher Limits (`src/config.rs`)**:
+  - Added `KV_WATCH_ENABLED` (default `true`), `KV_WATCH_MAX_DIRS` (default `10000`), and `KV_WATCH_MAX_DEPTH` (default `4`) CLI flags and environment variables.
+
+---
+ 
 ## [2.1.0] - 2026-09-21
 
 ### 🚀 Major Feature Release: KV Files PRO Commercial Suite, Official ZaloPay Production & Synology SPK

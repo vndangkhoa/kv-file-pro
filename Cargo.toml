@@ -1,6 +1,6 @@
 [package]
 name = "kv-files"
-version = "2.1.0"
+version = "2.1.1"
 edition = "2021"
 authors = ["Khoa Vo <vndangkhoa>"]
 description = "High-performance self-hosted file manager with Windows Explorer and macOS Miller Columns UI"
